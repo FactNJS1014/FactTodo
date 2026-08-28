@@ -114,7 +114,7 @@ export const todoService = {
 
     if (data.status === 'COMPLETED') {
       payload.completedAt = serverTimestamp();
-    } else if (data.status && data.status !== 'COMPLETED') {
+    } else if (data.status) {
       payload.completedAt = null;
     }
 

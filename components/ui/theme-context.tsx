@@ -15,11 +15,14 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [theme, setThemeState] = useState<ThemeMode>('dark');
 
   useEffect(() => {
-    const saved = localStorage.getItem('facttodo_theme') as ThemeMode;
-    if (saved) {
-      setThemeState(saved);
-      document.documentElement.classList.remove('light', 'dark', 'fifa');
-      document.documentElement.classList.add(saved);
+    const saved = (localStorage.getItem('facttodo_theme') as ThemeMode) || 'dark';
+    document.documentElement.classList.remove('light', 'dark', 'fifa');
+    document.documentElement.classList.add(saved);
+    if (saved !== 'dark') {
+      const timer = setTimeout(() => {
+        setThemeState(saved);
+      }, 0);
+      return () => clearTimeout(timer);
     }
   }, []);
 

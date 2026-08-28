@@ -10,18 +10,26 @@ export const NotificationDropdown: React.FC = () => {
   const { user } = useAuth();
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
   const [isOpen, setIsOpen] = useState(false);
-  const [loading, setLoading] = useState(false);
-
-  const fetchNotifications = async () => {
-    if (!user) return;
-    const items = await notificationService.getNotifications(user.uid);
-    setNotifications(items);
-  };
 
   useEffect(() => {
-    fetchNotifications();
-    const interval = setInterval(fetchNotifications, 30000); // refresh every 30s
-    return () => clearInterval(interval);
+    if (!user) return;
+    let isMounted = true;
+    const load = async () => {
+      try {
+        const items = await notificationService.getNotifications(user.uid);
+        if (isMounted) {
+          setNotifications(items);
+        }
+      } catch (err) {
+        console.error('Failed to load notifications', err);
+      }
+    };
+    load();
+    const interval = setInterval(load, 30000);
+    return () => {
+      isMounted = false;
+      clearInterval(interval);
+    };
   }, [user]);
 
   const unreadCount = notifications.filter((n) => !n.read).length;

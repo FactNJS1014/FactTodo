@@ -29,7 +29,6 @@ export default function UpcomingTodosPage() {
 
   const fetchData = useCallback(async () => {
     if (!user) return;
-    setLoading(true);
     try {
       const [fetchedTodos, fetchedCats] = await Promise.all([
         todoService.getTodos(user.uid),
@@ -45,8 +44,9 @@ export default function UpcomingTodosPage() {
   }, [user]);
 
   useEffect(() => {
+    if (!user) return;
     fetchData();
-  }, [fetchData]);
+  }, [user, fetchData]);
 
   const handleToggleComplete = async (todo: TodoItem) => {
     if (!user) return;

@@ -179,6 +179,43 @@ npm run start
 
 ---
 
-## 13. Deployment
+## 13. Deploy to Google Cloud
 
-Deploy to Cloud Run or Firebase Hosting using standard Next.js deployment steps.
+### Method A: One-Click Deploy via Google AI Studio
+1. In the AI Studio top bar / menu, click **Deploy to Cloud Run**.
+2. Select your Google Cloud Project (`gen-lang-client-0020619450` or your desired project).
+3. The platform will automatically build the container image and deploy the Next.js service to Google Cloud Run with autoscaling and HTTPS endpoints.
+
+### Method B: Deploy to Google Cloud Run with gcloud CLI
+Ensure you have the Google Cloud SDK (`gcloud`) installed and authenticated:
+
+```bash
+# 1. Authenticate with Google Cloud
+gcloud auth login
+
+# 2. Set your Google Cloud Project
+gcloud config set project gen-lang-client-0020619450
+
+# 3. Enable necessary Google Cloud APIs
+gcloud services enable run.googleapis.com cloudbuild.googleapis.com artifactregistry.googleapis.com
+
+# 4. Deploy directly from source code to Cloud Run
+gcloud run deploy facttodo \
+  --source . \
+  --region us-central1 \
+  --allow-unauthenticated \
+  --port 3000 \
+  --set-env-vars NEXT_PUBLIC_FIREBASE_PROJECT_ID=gen-lang-client-0020619450
+```
+
+### Method C: Deploy Firestore Rules & Indexes
+Deploy the security rules and composite indexes to your Firebase/GCP project:
+
+```bash
+# Deploy Firestore security rules
+firebase deploy --only firestore:rules
+
+# Deploy Firestore indexes
+firebase deploy --only firestore:indexes
+```
+
