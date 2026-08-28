@@ -1,0 +1,6 @@
+{
+  "name": "FactTodo",
+  "description": "FIFA Online inspired gaming UI TodoList Management System built with Next.js, Firebase Auth, and Firestore.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
